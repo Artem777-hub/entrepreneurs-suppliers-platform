@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Вход в систему{% endblock %}
+{% block content %}
+<section class="login-card">
+  <h1>Вход в систему</h1>
+  <p class="muted">Введите данные своей учётной записи.</p>
+  <form method="post">
+    <label>Логин</label>
+    <input name="username" required autofocus>
+    <label>Пароль</label>
+    <input name="password" type="password" required>
+    <button type="submit">Войти</button>
+  </form>
+  <div class="demo">
+    <strong>Демонстрационные учётные записи</strong>
+    <p>admin · entrepreneur · supplier</p>
+    <p>Пароль для всех: <code>12345</code></p>
+  </div>
+</section>
+{% endblock %}

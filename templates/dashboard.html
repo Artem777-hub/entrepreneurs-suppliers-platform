@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p><h1>Здравствуйте, {{ session.get('username') }}!</h1><p class="muted">Вы вошли в систему как <strong>{{ role_name }}</strong>.</p></div></div>
+<div class="stats">
+  <div class="stat-card"><span>Товары в каталоге</span><strong>{{ stats.products }}</strong></div>
+  <div class="stat-card"><span>{% if session.get('role') == 'supplier' %}Мои активные предложения{% else %}Активные предложения{% endif %}</span><strong>{{ stats.offers }}</strong></div>
+  <div class="stat-card"><span>{% if session.get('role') == 'entrepreneur' %}Мои заказы{% elif session.get('role') == 'supplier' %}Заказы поставщику{% else %}Всего заказов{% endif %}</span><strong>{{ stats.orders }}</strong></div>
+  {% if session.get('role') == 'admin' %}<div class="stat-card"><span>Пользователи системы</span><strong>{{ stats.users }}</strong></div>{% endif %}
+</div>
+<section class="panel">
+{% if session.get('role') == 'entrepreneur' %}
+  <h2>Рабочее пространство предпринимателя</h2><p>Просматривайте предложения поставщиков и выбирайте товары для продажи через собственные каналы.</p><a class="button-link" href="{{ url_for('catalog') }}">Перейти в каталог</a> <a class="button-link" href="{{ url_for('my_orders') }}">Мои заказы</a>
+{% elif session.get('role') == 'supplier' %}
+  <h2>Рабочее пространство поставщика</h2><p>Управляйте своими товарными предложениями, закупочными ценами и остатками.</p><a class="button-link" href="{{ url_for('supplier_offers') }}">Управление предложениями</a> <a class="button-link" href="{{ url_for('supplier_orders') }}">Заказы</a>
+{% else %}
+  <h2>Рабочее пространство администратора</h2><p>Управляйте учётными записями, проверяйте документы об оплате и формируйте отчёты.</p><a class="button-link" href="{{ url_for('admin_users') }}">Пользователи</a> <a class="button-link" href="{{ url_for('admin_payments') }}">Проверка оплаты</a> <a class="button-link" href="{{ url_for('reports') }}">Отчёты</a>
+{% endif %}
+</section>
+{% endblock %}

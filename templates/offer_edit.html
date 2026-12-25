@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Изменение предложения{% endblock %}{% block content %}
+<section class="form-card"><h1>Изменить предложение</h1><p class="muted">Товар: <strong>{{ offer.product_name }}</strong></p><form method="post">
+<label>Закупочная цена, ₽</label><input name="purchase_price" type="number" min="0" step="0.01" value="{{ offer.purchase_price }}" required>
+<label>Стоимость доставки, ₽</label><input name="delivery_price" type="number" min="0" step="0.01" value="{{ offer.delivery_price }}" required>
+<label>Количество на складе</label><input name="stock_quantity" type="number" min="0" step="1" value="{{ offer.stock_quantity }}" required>
+<button type="submit">Сохранить изменения</button><a class="cancel-link" href="{{ url_for('supplier_offers') }}">Отмена</a></form></section>{% endblock %}

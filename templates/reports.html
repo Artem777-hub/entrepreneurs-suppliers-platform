@@ -1,0 +1,98 @@
+
+{% extends 'base.html' %}
+{% block title %}Отчёты{% endblock %}
+{% block content %}
+
+<div class="page-heading">
+    <h1>Отчётность</h1>
+    <p class="muted">Четыре отчёта по товарным предложениям, заказам, финансовым показателям и категориям товаров.</p>
+</div>
+
+<section class="panel">
+    <h2>1. Перечень товарных предложений</h2>
+    <p><a href="{{ url_for('export_report',kind='offers',format='xlsx') }}">Скачать Excel</a> · <a href="{{ url_for('export_report',kind='offers',format='csv') }}">Скачать CSV</a></p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Товар</th><th>Поставщик</th><th>Цена</th><th>Доставка</th><th>Остаток</th><th>Активно</th></tr></thead>
+            <tbody>
+                {% for r in offers %}
+                <tr><td>{{ r.product }}</td><td>{{ r.supplier }}</td><td>{{ r.purchase_price }} ₽</td><td>{{ r.delivery_price }} ₽</td><td>{{ r.stock_quantity }}</td><td>{{ 'Да' if r.is_active else 'Нет' }}</td></tr>
+                {% else %}
+                <tr><td colspan="6">Нет данных</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>2. Сводка заказов по статусам</h2>
+    <p><a href="{{ url_for('export_report',kind='orders',format='xlsx') }}">Скачать Excel</a> · <a href="{{ url_for('export_report',kind='orders',format='csv') }}">Скачать CSV</a></p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Статус</th><th>Количество</th><th>Сумма</th></tr></thead>
+            <tbody>
+                {% for r in statuses %}
+                <tr><td>{{ r.status }}</td><td>{{ r.count }}</td><td>{{ '%.2f'|format(r.total) }} ₽</td></tr>
+                {% else %}
+                <tr><td colspan="3">Нет заказов</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+
+    <h2>3. Финансовая сводка по поставщикам</h2>
+    <p>
+        <a href="{{ url_for('export_report',kind='finance',format='xlsx') }}">Скачать Excel</a>
+        ·
+        <a href="{{ url_for('export_report',kind='finance',format='csv') }}">Скачать CSV</a>
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Поставщик</th>
+                    <th>Количество заказов</th>
+                    <th>Сумма заказов</th>
+                    <th>Сумма закупок</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in finances %}
+                <tr>
+                    <td>{{ r.supplier }}</td>
+                    <td>{{ r.order_count }}</td>
+                    <td>{{ '%.2f'|format(r.total_amount) }} ₽</td>
+                    <td>{{ '%.2f'|format(r.goods_amount) }} ₽</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4">Нет данных</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+
+</section>
+
+<section class="panel">
+    <h2>4. Список категорий товаров</h2>
+    <p><a href="{{ url_for('export_report',kind='categories',format='xlsx') }}">Скачать Excel</a> · <a href="{{ url_for('export_report',kind='categories',format='csv') }}">Скачать CSV</a></p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>ID</th><th>Название</th><th>Описание</th></tr></thead>
+            <tbody>
+                {% for r in categories %}
+                <tr><td>{{ r.id }}</td><td>{{ r.name }}</td><td>{{ r.description }}</td></tr>
+                {% else %}
+                <tr><td colspan="3">Нет категорий</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Пользователи{% endblock %}{% block content %}
+<div class="page-heading"><h1>Пользователи системы</h1><p class="muted">Список учётных записей и назначенных ролей.</p></div>
+<div class="table-wrap"><table><thead><tr><th>№</th><th>Логин</th><th>Роль</th><th>Статус</th><th>Дата создания</th></tr></thead><tbody>{% for user in users %}<tr><td>{{ user.id }}</td><td>{{ user.username }}</td><td>{{ role_names[user.role] }}</td><td>{% if user.is_active %}<span class="status active">Активна</span>{% else %}<span class="status inactive">Отключена</span>{% endif %}</td><td>{{ user.created_at }}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
